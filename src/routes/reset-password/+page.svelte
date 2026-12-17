@@ -4,7 +4,7 @@
   import PasswordStrength from '#lib/components/PasswordStrength.svelte';
   import StatusMessage from '#lib/components/StatusMessage.svelte';
   import SuccessPanel from '#lib/components/SuccessPanel.svelte';
-  import { authAdapter, isDemoMode } from '#lib/auth/client.js';
+  import { authAdapter } from '#lib/auth/client.js';
   import { validatePassword } from '#lib/auth/validators.js';
 
   let { data }: { data: { token: string } } = $props();
@@ -79,10 +79,8 @@
     </div>
   {:else if completed}
     <SuccessPanel
-      title={isDemoMode ? 'Password reset (demo state)' : 'Password updated'}
-      text={isDemoMode
-        ? 'This was only a demonstration. No password was changed.'
-        : 'Your authentication service accepted the password reset.'}
+      title="Password updated"
+      text="Your authentication service accepted the password reset."
       actionLabel="Return to sign in"
       onaction={() => (window.location.href = '/')}
     />

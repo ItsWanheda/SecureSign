@@ -1,7 +1,7 @@
 <script lang="ts">
   import AuthFrame from '#lib/components/AuthFrame.svelte';
   import StatusMessage from '#lib/components/StatusMessage.svelte';
-  import { authAdapter, isDemoMode } from '#lib/auth/client.js';
+  import { authAdapter } from '#lib/auth/client.js';
   import { validateEmail } from '#lib/auth/validators.js';
 
   let email = $state('');
@@ -34,7 +34,7 @@
         status = '';
         statusState = '';
       } else {
-        status = 'Unable to process the request right now. Please try again.';
+        status = result.message ?? 'Unable to process the request right now. Please try again.';
         statusState = 'error';
       }
     } catch {
@@ -62,9 +62,6 @@
       <h2 class="success-panel__title">Check your inbox</h2>
       <p class="success-panel__text">
         If an account exists for that email address, reset instructions will be sent.
-        {#if isDemoMode}
-          Demo mode is enabled, so no email was sent.
-        {/if}
       </p>
       <a href="/" class="btn btn--secondary">Back to sign in</a>
     </section>
