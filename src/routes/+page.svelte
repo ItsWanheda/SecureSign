@@ -194,6 +194,8 @@
   />
 </svelte:head>
 
+<a class="skip-link" href="#auth-card">Skip to authentication</a>
+
 <main class="auth-layout">
   <div class="auth-layout__top">
     <a class="site-brand" href="/" aria-label="SecureSign home">
@@ -229,6 +231,8 @@
   </nav>
 
   <section
+    id="auth-card"
+    tabindex="-1"
     class="auth-card"
     class:signup-active={mode === 'signup'}
     aria-label="Sign in or create an account"
