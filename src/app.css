@@ -17,10 +17,10 @@
   --ink-soft: #55544e;
   --ink-muted: #77766e;
 
-  --gold: #d8bf79;
-  --gold-bright: #ead69e;
-  --gold-soft: rgba(216, 191, 121, 0.14);
-  --gold-line: rgba(216, 191, 121, 0.32);
+  --accent: #243A73;
+  --accent-strong: #0F203C;
+  --accent-soft: rgba(36, 58, 115, 0.14);
+  --accent-line: rgba(36, 58, 115, 0.32);
 
   --border-light: rgba(23, 23, 20, 0.14);
   --border-dark: rgba(255, 255, 255, 0.14);
@@ -66,7 +66,7 @@ body {
   flex-direction: column;
   color: #f4f2eb;
   background:
-    radial-gradient(900px 540px at 78% 0%, rgba(216, 191, 121, 0.075), transparent 66%),
+    radial-gradient(900px 540px at 78% 0%, rgba(36, 58, 115, 0.075), transparent 66%),
     radial-gradient(760px 500px at 0% 100%, rgba(255, 255, 255, 0.035), transparent 68%),
     linear-gradient(145deg, #080808 0%, #11110f 54%, #090909 100%);
   background-attachment: fixed;
@@ -95,7 +95,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid #b89b53;
+  outline: 2px solid #243A73;
   outline-offset: 3px;
 }
 
@@ -112,8 +112,8 @@ a:hover {
   left: 0.75rem;
   padding: 0.65rem 1rem;
   border-radius: var(--radius-sm);
-  color: #111;
-  background: var(--gold-bright);
+  color: #fff;
+  background: var(--accent);
   font-weight: 700;
   transform: translateY(-160%);
   transition: transform var(--fast);
@@ -152,10 +152,10 @@ a:hover {
   display: inline-grid;
   place-items: center;
   margin-bottom: 0.8rem;
-  border: 1px solid var(--gold-line);
+  border: 1px solid var(--accent-line);
   border-radius: 15px;
-  color: var(--gold);
-  background: var(--gold-soft);
+  color: #f4f2eb;
+  background: var(--accent-strong);
 }
 
 .brand__mark svg {
@@ -225,10 +225,10 @@ a:hover {
 }
 
 .field__input:focus-visible {
-  border-color: #b99a50;
+  border-color: #243A73;
   background: #fffefa;
   box-shadow:
-    0 0 0 3px rgba(216, 191, 121, 0.2),
+    0 0 0 3px rgba(36, 58, 115, 0.2),
     var(--shadow-control);
   transform: translateY(-1px);
   outline: none;
@@ -311,7 +311,7 @@ a:hover {
 }
 
 .field__toggle:focus-visible {
-  outline: 2px solid #b99a50;
+  outline: 2px solid #243A73;
   outline-offset: 1px;
 }
 
@@ -366,7 +366,7 @@ a:hover {
   place-items: center;
   border: 1px solid #aaa79c;
   border-radius: 5px;
-  color: #1a1914;
+  color: #fff;
   background: #fffefa;
   transition:
     border-color var(--fast),
@@ -385,8 +385,8 @@ a:hover {
 }
 
 .checkbox input:checked + .checkbox__box {
-  border-color: #c4a95f;
-  background: var(--gold);
+  border-color: #243A73;
+  background: var(--accent);
 }
 
 .checkbox input:checked + .checkbox__box svg {
@@ -395,7 +395,7 @@ a:hover {
 }
 
 .checkbox input:focus-visible + .checkbox__box {
-  outline: 2px solid #b99a50;
+  outline: 2px solid #243A73;
   outline-offset: 3px;
 }
 
@@ -445,7 +445,7 @@ a:hover {
 }
 
 .btn:focus-visible {
-  outline: 2px solid #b99a50;
+  outline: 2px solid #243A73;
   outline-offset: 3px;
 }
 
@@ -459,7 +459,7 @@ a:hover {
   background: #2b2a24;
   box-shadow:
     0 9px 22px rgba(0, 0, 0, 0.16),
-    0 0 0 3px rgba(216, 191, 121, 0.12);
+    0 0 0 3px rgba(36, 58, 115, 0.12);
   transform: translateY(-1px);
 }
 
@@ -516,8 +516,8 @@ a:hover {
 }
 
 .btn--secondary:hover:not(:disabled) {
-  border-color: rgba(160, 128, 57, 0.48);
-  background: var(--gold-soft);
+  border-color: rgba(36, 58, 115, 0.48);
+  background: var(--accent-soft);
 }
 
 .footnote {
@@ -528,14 +528,14 @@ a:hover {
 }
 
 .link {
-  color: #80652d;
+  color: #243A73;
   font-size: 0.84rem;
   font-weight: 700;
   text-underline-offset: 3px;
 }
 
 .link:hover {
-  color: #57441d;
+  color: #0F203C;
   text-decoration: underline;
 }
 
@@ -564,7 +564,7 @@ a:hover {
 
 .status[data-state="info"],
 .status[data-state="loading"] {
-  color: #876b2d;
+  color: #243A73;
 }
 
 .success-panel {
@@ -656,12 +656,12 @@ a:hover {
 
 .password-strength__fill[data-level="2"] {
   width: 50%;
-  background: #c29e42;
+  background: #0F203C;
 }
 
 .password-strength__fill[data-level="3"] {
   width: 75%;
-  background: #8b9b58;
+  background: #243A73;
 }
 
 .password-strength__fill[data-level="4"] {
@@ -717,10 +717,10 @@ a:hover {
   height: 37px;
   display: inline-grid;
   place-items: center;
-  border: 1px solid var(--gold-line);
+  border: 1px solid var(--accent-line);
   border-radius: 12px;
-  color: var(--gold);
-  background: rgba(216, 191, 121, 0.08);
+  color: #f4f2eb;
+  background: var(--accent-strong);
 }
 
 .site-brand__mark svg {
@@ -765,7 +765,7 @@ a:hover {
   padding: clamp(2rem, 3.7vw, 3.25rem);
   color: var(--ink);
   background:
-    radial-gradient(500px 360px at 100% 0%, rgba(216, 191, 121, 0.07), transparent 70%),
+    radial-gradient(500px 360px at 100% 0%, rgba(36, 58, 115, 0.07), transparent 70%),
     var(--surface);
 }
 
@@ -778,7 +778,7 @@ a:hover {
   grid-column: 2;
   grid-row: 1;
   background:
-    radial-gradient(500px 360px at 0% 100%, rgba(216, 191, 121, 0.075), transparent 70%),
+    radial-gradient(500px 360px at 0% 100%, rgba(36, 58, 115, 0.075), transparent 70%),
     #efeee8;
 }
 
@@ -793,7 +793,7 @@ a:hover {
 
 .form-heading__eyebrow {
   margin: 0 0 0.6rem;
-  color: #8c7134;
+  color: #243A73;
   font-size: 0.66rem;
   font-weight: 800;
   letter-spacing: 0.18em;
@@ -835,10 +835,10 @@ a:hover {
 }
 
 .auth-form .field__input:focus-visible {
-  border-color: #b99a50;
+  border-color: #243A73;
   background: #fffefa;
   box-shadow:
-    0 0 0 3px rgba(216, 191, 121, 0.2),
+    0 0 0 3px rgba(36, 58, 115, 0.2),
     0 5px 16px rgba(0, 0, 0, 0.035);
 }
 
@@ -861,7 +861,7 @@ a:hover {
 }
 
 .text-link {
-  color: #80652d;
+  color: #243A73;
   font-size: 0.78rem;
   font-weight: 700;
   text-decoration: none;
@@ -869,7 +869,7 @@ a:hover {
 }
 
 .text-link:hover {
-  color: #57441d;
+  color: #0F203C;
   text-decoration: underline;
 }
 
@@ -941,7 +941,7 @@ a:hover {
   padding: clamp(2rem, 4vw, 3.5rem);
   color: #f6f4ee;
   background:
-    radial-gradient(540px 400px at 85% 5%, rgba(216, 191, 121, 0.13), transparent 68%),
+    radial-gradient(540px 400px at 85% 5%, rgba(36, 58, 115, 0.13), transparent 68%),
     radial-gradient(480px 420px at 0% 100%, rgba(255, 255, 255, 0.045), transparent 70%),
     linear-gradient(145deg, #121210 0%, #1b1a16 54%, #10100e 100%);
   box-shadow:
@@ -988,10 +988,10 @@ a:hover {
   height: 33px;
   display: inline-grid;
   place-items: center;
-  border: 1px solid rgba(216, 191, 121, 0.36);
+  border: 1px solid var(--accent-line);
   border-radius: 10px;
-  color: var(--gold);
-  background: rgba(216, 191, 121, 0.1);
+  color: #f4f2eb;
+  background: var(--accent-strong);
 }
 
 .auth-cover__brand-mark svg {
@@ -1009,7 +1009,8 @@ a:hover {
 
 .auth-cover__eyebrow {
   margin: 0 0 1rem;
-  color: var(--gold);
+  color: #f4f2eb;
+  text-shadow: 0 0 14px rgba(36, 58, 115, 0.55);
   font-size: 0.66rem;
   font-weight: 800;
   letter-spacing: 0.2em;
@@ -1038,20 +1039,20 @@ a:hover {
   min-width: 180px;
   min-height: 48px;
   padding: 0.72rem 1.2rem;
-  border: 1px solid rgba(216, 191, 121, 0.48);
+  border: 1px solid rgba(36, 58, 115, 0.72);
   border-radius: 999px;
-  color: #171611;
-  background: linear-gradient(135deg, #ead8a5, #cdb575);
+  color: #fff;
+  background: linear-gradient(135deg, #243A73, #0F203C);
   box-shadow: 0 8px 26px rgba(0, 0, 0, 0.2);
 }
 
 .btn--cover:hover:not(:disabled) {
   border-color: rgba(255, 255, 255, 0.65);
-  color: #12120f;
-  background: #f1e4c0;
+  color: #fff;
+  background: #0F203C;
   box-shadow:
     0 12px 30px rgba(0, 0, 0, 0.23),
-    0 0 0 4px rgba(216, 191, 121, 0.1);
+    0 0 0 4px rgba(36, 58, 115, 0.2);
   transform: translateY(-2px);
 }
 
@@ -1081,7 +1082,7 @@ a:hover {
 .auth-cover__decoration span {
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(216, 191, 121, 0.17);
+  border: 1px solid rgba(36, 58, 115, 0.17);
   border-radius: 50%;
 }
 
@@ -1092,7 +1093,7 @@ a:hover {
 
 .auth-cover__decoration span:nth-child(3) {
   inset: 56px;
-  border-color: rgba(216, 191, 121, 0.1);
+  border-color: rgba(36, 58, 115, 0.1);
 }
 
 .mobile-auth-switch {
@@ -1116,7 +1117,10 @@ a:hover {
 }
 
 .page-footer a:hover {
-  color: var(--gold-bright);
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
 }
 
 .page-footer__dot {
@@ -1216,7 +1220,7 @@ a:hover {
 
   .mobile-auth-switch button.active {
     color: #171611;
-    background: var(--gold-bright);
+    background: var(--accent-strong);
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
   }
 
