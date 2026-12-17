@@ -188,7 +188,6 @@ SecureSign/
 │       ├── terms/
 │       └── privacy/
 ├── package.json
-├── svelte.config.js
 ├── tsconfig.json
 └── vite.config.ts
 ~~~
