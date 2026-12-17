@@ -55,7 +55,6 @@
 
     void goto(nextMode === 'signup' ? '/?mode=signup' : '/', {
       replaceState: true,
-      keepFocus: true
     });
   }
 
