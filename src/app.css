@@ -1219,7 +1219,7 @@ a:hover {
   }
 
   .mobile-auth-switch button.active {
-    color: #171611;
+    color: #fff;
     background: var(--accent-strong);
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
   }
