@@ -2,7 +2,7 @@
   type Props = {
     id: string;
     label: string;
-    autocomplete: string;
+    autocomplete: 'current-password' | 'new-password';
     value?: string;
     name?: string;
     help?: string;

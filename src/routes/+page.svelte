@@ -1,11 +1,11 @@
 <script lang="ts">
-  import AuthFrame from '$lib/components/AuthFrame.svelte';
-  import PasswordField from '$lib/components/PasswordField.svelte';
-  import StatusMessage from '$lib/components/StatusMessage.svelte';
-  import SuccessPanel from '$lib/components/SuccessPanel.svelte';
-  import { authAdapter, isDemoMode } from '$lib/auth/client';
-  import { validateLogin } from '$lib/auth/validators';
-  import type { LoginErrors } from '$lib/auth/validators';
+  import AuthFrame from '#lib/components/AuthFrame.svelte';
+  import PasswordField from '#lib/components/PasswordField.svelte';
+  import StatusMessage from '#lib/components/StatusMessage.svelte';
+  import SuccessPanel from '#lib/components/SuccessPanel.svelte';
+  import { authAdapter, isDemoMode } from '#lib/auth/client.js';
+  import { validateLogin } from '#lib/auth/validators.js';
+  import type { LoginErrors } from '#lib/auth/validators.js';
 
   let identifier = $state('');
   let password = $state('');

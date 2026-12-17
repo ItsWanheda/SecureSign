@@ -1,8 +1,8 @@
 <script lang="ts">
-  import AuthFrame from '$lib/components/AuthFrame.svelte';
-  import StatusMessage from '$lib/components/StatusMessage.svelte';
-  import { authAdapter, isDemoMode } from '$lib/auth/client';
-  import { validateEmail } from '$lib/auth/validators';
+  import AuthFrame from '#lib/components/AuthFrame.svelte';
+  import StatusMessage from '#lib/components/StatusMessage.svelte';
+  import { authAdapter, isDemoMode } from '#lib/auth/client.js';
+  import { validateEmail } from '#lib/auth/validators.js';
 
   let email = $state('');
   let busy = $state(false);

@@ -4,7 +4,7 @@
 </svelte:head>
 
 <script lang="ts">
-  import AuthFrame from '$lib/components/AuthFrame.svelte';
+  import AuthFrame from '#lib/components/AuthFrame.svelte';
 </script>
 
 <AuthFrame

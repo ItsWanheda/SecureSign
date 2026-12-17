@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { calculatePasswordStrength } from '$lib/auth/password-strength';
+  import { calculatePasswordStrength } from '#lib/auth/password-strength.js';
 
   let { password }: { password: string } = $props();
   let result = $derived(calculatePasswordStrength(password));

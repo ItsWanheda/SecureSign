@@ -2,7 +2,7 @@
 
 ## High-level structure
 
-SecureSign separates route composition, reusable UI, validation, and backend communication.
+SecureSign separates route composition, reusable UI, validation, and backend communication. Reusable modules are imported through the #lib package subpath import, declared in package.json so Vite and TypeScript resolve the same paths.
 
 ~~~text
 src/

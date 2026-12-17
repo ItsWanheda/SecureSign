@@ -141,7 +141,7 @@ The project is intentionally organized so the auth UI can be copied into an exis
 4. Configure src/lib/auth/client.ts with your own adapter.
 5. Update the brand, footer, legal links, and endpoint contract to match your application.
 
-The reusable components and public exports are available through src/lib/index.ts. The whole repository can also be used as a starter template without extracting individual files.
+The reusable components and public exports are available through src/lib/index.ts. SecureSign uses SvelteKit 3's #lib package subpath import; when copying the library into another project, also copy the imports field from this repository's package.json. The whole repository can also be used as a starter template without extracting individual files.
 
 ## Project structure
 
