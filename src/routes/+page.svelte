@@ -92,7 +92,8 @@
 
     if (firstInvalid) {
       setStatus('Please correct the highlighted fields.', 'error');
-      document.getElementById(firstInvalid)?.focus();
+      const fieldToFocus = firstInvalid === 'password' ? 'signin-password' : firstInvalid;
+      document.getElementById(fieldToFocus)?.focus();
       return;
     }
 
