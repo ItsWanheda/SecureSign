@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import { onMount } from 'svelte';
   import PasswordField from '#lib/components/PasswordField.svelte';
   import PasswordStrength from '#lib/components/PasswordStrength.svelte';
   import StatusMessage from '#lib/components/StatusMessage.svelte';
@@ -9,6 +10,7 @@
   import type { LoginErrors, SignUpErrors } from '#lib/auth/validators.js';
 
   type AuthMode = 'signin' | 'signup';
+  type GSAPEngine = typeof import('gsap').gsap;
 
   let { data }: { data: { initialMode: AuthMode } } = $props();
   let requestedMode = $state<AuthMode | null>(null);
@@ -38,6 +40,191 @@
 
   let loginErrors = $state<LoginErrors>({ identifier: '', password: '' });
   let signUpErrors = $state<SignUpErrors>({});
+
+  let authCardElement: HTMLElement | undefined = $state();
+  let gsapEngine = $state<GSAPEngine | null>(null);
+  let previousAnimatedMode: AuthMode | null = null;
+
+  onMount(() => {
+    let disposed = false;
+    let motionMedia: { revert: () => void } | undefined;
+
+    void import('gsap')
+      .then(({ gsap }) => {
+        if (disposed || !authCardElement) return;
+
+        gsapEngine = gsap;
+        authCardElement.classList.add('motion-ready');
+
+        motionMedia = gsap.matchMedia();
+        motionMedia.add(
+          {
+            desktop: '(min-width: 721px)',
+            reduceMotion: '(prefers-reduced-motion: reduce)'
+          },
+          (context) => {
+            const conditions = context.conditions as {
+              desktop?: boolean;
+              reduceMotion?: boolean;
+            };
+            const card = authCardElement;
+            if (!card) return;
+
+            const cover = card.querySelector<HTMLElement>('.auth-cover');
+
+            if (conditions.desktop && cover) {
+              gsap.set(cover, { xPercent: mode === 'signup' ? -100 : 0 });
+            }
+
+            if (conditions.reduceMotion) return;
+
+            const activePanel = card.querySelector<HTMLElement>(
+              mode === 'signup' ? '.signup-panel' : '.signin-panel'
+            );
+            const entranceItems = activePanel?.querySelectorAll<HTMLElement>(
+              '.form-heading, .field, .password-strength, .auth-form__options, .btn--primary'
+            );
+
+            const timeline = gsap.timeline({ defaults: { ease: 'power2.out' } });
+
+            if (entranceItems?.length) {
+              timeline.fromTo(
+                entranceItems,
+                { autoAlpha: 0, y: 9 },
+                {
+                  autoAlpha: 1,
+                  y: 0,
+                  duration: 0.4,
+                  stagger: 0.04,
+                  ease: 'power2.out',
+                  clearProps: 'opacity,visibility,transform'
+                }
+              );
+            }
+
+            if (conditions.desktop && cover) {
+              const coverContent = cover.querySelector<HTMLElement>('.auth-cover__content');
+              const decoration = cover.querySelector<HTMLElement>('.auth-cover__decoration');
+
+              if (coverContent) {
+                timeline.fromTo(
+                  coverContent,
+                  { autoAlpha: 0, y: 12 },
+                  {
+                    autoAlpha: 1,
+                    y: 0,
+                    duration: 0.52,
+                    ease: 'power2.out',
+                    clearProps: 'opacity,visibility,transform'
+                  },
+                  0.12
+                );
+              }
+
+              if (decoration) {
+                timeline.fromTo(
+                  decoration,
+                  { autoAlpha: 0.58, scale: 0.96, rotation: -5 },
+                  { autoAlpha: 1, scale: 1, rotation: 0, duration: 1.1, ease: 'power2.out' },
+                  0.08
+                );
+              }
+            }
+
+            return () => timeline.kill();
+          }
+        );
+      })
+      .catch(() => {
+        if (!disposed) authCardElement?.classList.remove('motion-ready');
+      });
+
+    return () => {
+      disposed = true;
+      motionMedia?.revert();
+      authCardElement?.classList.remove('motion-ready');
+      gsapEngine = null;
+      previousAnimatedMode = null;
+    };
+  });
+
+  $effect(() => {
+    const currentMode = mode;
+    const engine = gsapEngine;
+    const card = authCardElement;
+
+    if (!engine || !card) return;
+
+    if (previousAnimatedMode === null) {
+      previousAnimatedMode = currentMode;
+      return;
+    }
+
+    if (previousAnimatedMode === currentMode) return;
+    previousAnimatedMode = currentMode;
+
+    const cover = card.querySelector<HTMLElement>('.auth-cover');
+    if (!cover || !window.matchMedia('(min-width: 721px)').matches) return;
+
+    const targetX = currentMode === 'signup' ? -100 : 0;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      engine.set(cover, { xPercent: targetX });
+      return;
+    }
+
+    const activePanel = card.querySelector<HTMLElement>(
+      currentMode === 'signup' ? '.signup-panel' : '.signin-panel'
+    );
+    const revealItems = activePanel?.querySelectorAll<HTMLElement>(
+      '.form-heading, .field, .password-strength, .auth-form__options, .btn--primary'
+    );
+    const coverContent = cover.querySelector<HTMLElement>('.auth-cover__content');
+
+    const timeline = engine.timeline({ defaults: { ease: 'power2.out' } });
+    timeline.to(
+      cover,
+      {
+        xPercent: targetX,
+        duration: 0.92,
+        ease: 'power3.inOut',
+        overwrite: 'auto'
+      },
+      0
+    );
+
+    if (revealItems?.length) {
+      timeline.fromTo(
+        revealItems,
+        { autoAlpha: 0, y: 10 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.4,
+          stagger: 0.04,
+          ease: 'power2.out',
+          clearProps: 'opacity,visibility,transform'
+        },
+        0.22
+      );
+    }
+
+    if (coverContent) {
+      timeline.fromTo(
+        coverContent,
+        { autoAlpha: 0, y: 12 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.42,
+          ease: 'power2.out',
+          clearProps: 'opacity,visibility,transform'
+        },
+        0.34
+      );
+    }
+
+    return () => timeline.kill();
+  });
 
   function switchMode(nextMode: AuthMode) {
     if (busy || mode === nextMode) return;
@@ -233,6 +420,7 @@
   <section
     id="auth-card"
     tabindex="-1"
+    bind:this={authCardElement}
     class="auth-card"
     class:signup-active={mode === 'signup'}
     aria-label="Sign in or create an account"
