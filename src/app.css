@@ -496,6 +496,38 @@ a:hover {
   }
 }
 
+/* ---------- Secondary actions and legacy page links ---------- */
+
+.btn--secondary {
+  color: var(--ink);
+  border-color: rgba(23, 23, 20, 0.18);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  border-color: rgba(160, 128, 57, 0.48);
+  background: var(--gold-soft);
+}
+
+.footnote {
+  margin: 1.3rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.link {
+  color: #80652d;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: #57441d;
+  text-decoration: underline;
+}
+
 /* ---------- Status and success ---------- */
 
 .status {
