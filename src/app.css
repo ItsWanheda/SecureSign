@@ -10,9 +10,9 @@
 
   --page: #090909;
   --page-soft: #11110f;
-  --surface: #f2f1ec;
-  --surface-raised: #fbfaf6;
-  --surface-muted: #e9e7e0;
+  --surface: #E7EDF9;
+  --surface-raised: #F0F4FC;
+  --surface-muted: #DCE5F6;
   --ink: #171714;
   --ink-soft: #55544e;
   --ink-muted: #77766e;
@@ -23,7 +23,7 @@
   --accent-line: rgba(36, 58, 115, 0.32);
 
   --border-light: rgba(23, 23, 20, 0.14);
-  --border-dark: rgba(255, 255, 255, 0.14);
+  --border-dark: rgba(156, 179, 225, 0.22);
   --danger: #b94343;
   --danger-soft: rgba(185, 67, 67, 0.1);
   --success: #267653;
@@ -64,10 +64,10 @@ body {
   margin: 0;
   display: flex;
   flex-direction: column;
-  color: #f4f2eb;
+  color: #DCE5F8;
   background:
     radial-gradient(900px 540px at 78% 0%, rgba(36, 58, 115, 0.075), transparent 66%),
-    radial-gradient(760px 500px at 0% 100%, rgba(255, 255, 255, 0.035), transparent 68%),
+    radial-gradient(760px 500px at 0% 100%, rgba(176, 196, 234, 0.04), transparent 68%),
     linear-gradient(145deg, #080808 0%, #11110f 54%, #090909 100%);
   background-attachment: fixed;
   font-family: inherit;
@@ -112,7 +112,7 @@ a:hover {
   left: 0.75rem;
   padding: 0.65rem 1rem;
   border-radius: var(--radius-sm);
-  color: #fff;
+  color: #DCE5F8;
   background: var(--accent);
   font-weight: 700;
   transform: translateY(-160%);
@@ -136,7 +136,7 @@ a:hover {
   padding: 2.25rem;
   border: 1px solid var(--border-dark);
   border-radius: var(--radius-xl);
-  color: #f4f2eb;
+  color: #DCE5F8;
   background: rgba(22, 22, 20, 0.94);
   box-shadow: var(--shadow-card);
 }
@@ -154,7 +154,7 @@ a:hover {
   margin-bottom: 0.8rem;
   border: 1px solid var(--accent-line);
   border-radius: 15px;
-  color: #f4f2eb;
+  color: #DCE5F8;
   background: var(--accent-strong);
 }
 
@@ -226,7 +226,7 @@ a:hover {
 
 .field__input:focus-visible {
   border-color: #243A73;
-  background: #fffefa;
+  background: #ECF1FB;
   box-shadow:
     0 0 0 3px rgba(36, 58, 115, 0.2),
     var(--shadow-control);
@@ -366,8 +366,8 @@ a:hover {
   place-items: center;
   border: 1px solid #aaa79c;
   border-radius: 5px;
-  color: #fff;
-  background: #fffefa;
+  color: #0F203C;
+  background: #ECF1FB;
   transition:
     border-color var(--fast),
     background var(--fast),
@@ -450,7 +450,7 @@ a:hover {
 }
 
 .btn--primary {
-  color: #f8f7f1;
+  color: #DCE5F8;
   background: #191916;
   box-shadow: 0 5px 16px rgba(0, 0, 0, 0.12);
 }
@@ -472,8 +472,8 @@ a:hover {
   display: none;
   width: 17px;
   height: 17px;
-  border: 2px solid rgba(255, 255, 255, 0.28);
-  border-top-color: #fff;
+  border: 2px solid rgba(214, 225, 248, 0.28);
+  border-top-color: #DCE5F8;
   border-radius: 50%;
   animation: spin 700ms linear infinite;
 }
@@ -512,7 +512,7 @@ a:hover {
 .btn--secondary {
   color: var(--ink);
   border-color: rgba(23, 23, 20, 0.18);
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(36, 58, 115, 0.055);
 }
 
 .btn--secondary:hover:not(:disabled) {
@@ -702,14 +702,14 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  color: #f4f2eb;
+  color: #DCE5F8;
   font-size: 1rem;
   font-weight: 750;
   letter-spacing: -0.035em;
 }
 
 .site-brand:hover {
-  color: #fff;
+  color: #DCE5F8;
 }
 
 .site-brand__mark {
@@ -719,7 +719,7 @@ a:hover {
   place-items: center;
   border: 1px solid var(--accent-line);
   border-radius: 12px;
-  color: #f4f2eb;
+  color: #DCE5F8;
   background: var(--accent-strong);
 }
 
@@ -736,7 +736,7 @@ a:hover {
   width: min(100%, 1120px);
   min-height: 690px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(156, 179, 225, 0.22);
   border-radius: var(--radius-xl);
   background: var(--surface);
   box-shadow: var(--shadow-card);
@@ -779,7 +779,7 @@ a:hover {
   grid-row: 1;
   background:
     radial-gradient(500px 360px at 0% 100%, rgba(36, 58, 115, 0.075), transparent 70%),
-    #efeee8;
+    #E1E9F7;
 }
 
 .auth-form-content {
@@ -827,7 +827,7 @@ a:hover {
 .auth-form .field__input {
   min-height: 49px;
   border-color: rgba(23, 23, 20, 0.14);
-  background: rgba(255, 255, 252, 0.92);
+  background: rgba(236, 241, 251, 0.96);
 }
 
 .auth-form .field__input:hover {
@@ -836,7 +836,7 @@ a:hover {
 
 .auth-form .field__input:focus-visible {
   border-color: #243A73;
-  background: #fffefa;
+  background: #ECF1FB;
   box-shadow:
     0 0 0 3px rgba(36, 58, 115, 0.2),
     0 5px 16px rgba(0, 0, 0, 0.035);
@@ -939,14 +939,14 @@ a:hover {
   justify-content: center;
   overflow: hidden;
   padding: clamp(2rem, 4vw, 3.5rem);
-  color: #f6f4ee;
+  color: #DCE5F8;
   background:
     radial-gradient(540px 400px at 85% 5%, rgba(36, 58, 115, 0.13), transparent 68%),
-    radial-gradient(480px 420px at 0% 100%, rgba(255, 255, 255, 0.045), transparent 70%),
+    radial-gradient(480px 420px at 0% 100%, rgba(176, 196, 234, 0.05), transparent 70%),
     linear-gradient(145deg, #121210 0%, #1b1a16 54%, #10100e 100%);
   box-shadow:
     -18px 0 44px rgba(0, 0, 0, 0.13),
-    0 0 0 1px rgba(255, 255, 255, 0.035) inset;
+    0 0 0 1px rgba(176, 196, 234, 0.04) inset;
   transition: none;
   will-change: transform;
 }
@@ -962,8 +962,8 @@ a:hover {
   z-index: 0;
   opacity: 0.24;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(rgba(176, 196, 234, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(176, 196, 234, 0.04) 1px, transparent 1px);
   background-size: 42px 42px;
   mask-image: linear-gradient(135deg, #000 0%, transparent 78%);
   pointer-events: none;
@@ -977,7 +977,7 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(220, 229, 248, 0.86);
   font-size: 0.88rem;
   font-weight: 740;
   letter-spacing: -0.025em;
@@ -990,7 +990,7 @@ a:hover {
   place-items: center;
   border: 1px solid var(--accent-line);
   border-radius: 10px;
-  color: #f4f2eb;
+  color: #DCE5F8;
   background: var(--accent-strong);
 }
 
@@ -1009,7 +1009,7 @@ a:hover {
 
 .auth-cover__eyebrow {
   margin: 0 0 1rem;
-  color: #f4f2eb;
+  color: #DCE5F8;
   text-shadow: 0 0 14px rgba(36, 58, 115, 0.55);
   font-size: 0.66rem;
   font-weight: 800;
@@ -1018,7 +1018,7 @@ a:hover {
 
 .auth-cover__content h2 {
   margin: 0;
-  color: #fbfaf5;
+  color: #E7EDFA;
   font-size: clamp(2rem, 3.7vw, 2.85rem);
   font-weight: 730;
   letter-spacing: -0.065em;
@@ -1041,14 +1041,14 @@ a:hover {
   padding: 0.72rem 1.2rem;
   border: 1px solid rgba(36, 58, 115, 0.72);
   border-radius: 999px;
-  color: #fff;
+  color: #DCE5F8;
   background: linear-gradient(135deg, #243A73, #0F203C);
   box-shadow: 0 8px 26px rgba(0, 0, 0, 0.2);
 }
 
 .btn--cover:hover:not(:disabled) {
-  border-color: rgba(255, 255, 255, 0.65);
-  color: #fff;
+  border-color: rgba(220, 229, 248, 0.72);
+  color: #DCE5F8;
   background: #0F203C;
   box-shadow:
     0 12px 30px rgba(0, 0, 0, 0.23),
@@ -1088,7 +1088,7 @@ a:hover {
 
 .auth-cover__decoration span:nth-child(2) {
   inset: 28px;
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(156, 179, 225, 0.14);
 }
 
 .auth-cover__decoration span:nth-child(3) {
@@ -1107,24 +1107,24 @@ a:hover {
   justify-content: center;
   gap: 0.65rem;
   margin: 1.15rem auto 0;
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(184, 201, 235, 0.58);
   font-size: 0.72rem;
 }
 
 .page-footer a {
-  color: rgba(255, 255, 255, 0.58);
+  color: rgba(196, 211, 241, 0.68);
   transition: color var(--fast);
 }
 
 .page-footer a:hover {
-  color: #fff;
+  color: #DCE5F8;
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-underline-offset: 3px;
 }
 
 .page-footer__dot {
-  color: rgba(255, 255, 255, 0.28);
+  color: rgba(214, 225, 248, 0.28);
 }
 
 /* ---------- Tablet ---------- */
@@ -1186,9 +1186,9 @@ a:hover {
     gap: 0.25rem;
     margin-bottom: 0.75rem;
     padding: 0.28rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(156, 179, 225, 0.14);
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.055);
+    background: rgba(134, 158, 207, 0.13);
   }
 
   .mobile-auth-switch button {
@@ -1196,7 +1196,7 @@ a:hover {
     padding: 0.6rem 0.75rem;
     border: 1px solid transparent;
     border-radius: 9px;
-    color: rgba(255, 255, 255, 0.62);
+    color: rgba(198, 213, 241, 0.76);
     background: transparent;
     font-size: 0.8rem;
     font-weight: 680;
@@ -1209,8 +1209,8 @@ a:hover {
   }
 
   .mobile-auth-switch button:hover:not(:disabled) {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.09);
+    color: #DCE5F8;
+    background: rgba(166, 188, 230, 0.12);
     transform: translateY(-1px);
   }
 
@@ -1219,7 +1219,7 @@ a:hover {
   }
 
   .mobile-auth-switch button.active {
-    color: #fff;
+    color: #DCE5F8;
     background: var(--accent-strong);
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
   }
