@@ -1,15 +1,18 @@
 ---
-
 name: 🐛 Bug Report
 about: Report a reproducible bug or unexpected behavior
 title: "[Bug]: "
 labels: bug
 assignees: ""
--------------
+---
 
 ## Bug Description
 
-<!-- Clearly describe the problem. -->
+<!-- Describe the problem clearly. -->
+
+## Affected Route or Component
+
+<!-- Example: / sign-in, /sign-up, /forgot-password, /reset-password, PasswordField. -->
 
 ## Steps to Reproduce
 
@@ -25,35 +28,38 @@ assignees: ""
 
 <!-- What happened instead? -->
 
-## Screenshots / Recordings
+## Screenshots or Recordings
 
-<!-- Add screenshots or recordings if they help explain the issue. -->
+<!-- Add visuals when they help explain the issue. -->
 
 ## Environment
 
-* Browser:
-* Browser Version:
-* Operating System:
-* Device:
-* Screen Size:
+- SecureSign commit or version:
+- Node.js version:
+- npm version:
+- Browser and version:
+- Operating system:
+- Device and screen size:
 
-## Affected Component
+## Validation Results
 
-<!-- Example: Login form, Signup form, Password Toggle, Responsive Layout -->
+- [ ] npm run check
+- [ ] npm test
+- [ ] npm run build
 
-## Console Errors
+## Console or Terminal Errors
 
-```text
-Paste relevant console errors here.
-```
+~~~text
+Paste relevant errors here. Remove secrets and personal information.
+~~~
 
 ## Additional Context
 
-<!-- Add anything else that may help reproduce or understand the issue. -->
+<!-- Add anything else that helps reproduce or understand the issue. -->
 
 ## Checklist
 
-* [ ] I have searched existing issues.
-* [ ] I can reproduce this issue consistently.
-* [ ] I have provided clear reproduction steps.
-* [ ] I have removed passwords, tokens, API keys, and other sensitive information.
+- [ ] I searched existing issues.
+- [ ] I can reproduce the issue consistently.
+- [ ] I provided clear reproduction steps.
+- [ ] I removed passwords, tokens, API keys, reset links, and other sensitive information.

@@ -4,62 +4,59 @@
 
 ## Type of Change
 
-* [ ] 🐛 Bug fix
-* [ ] ✨ New feature
-* [ ] ♻️ Refactor
-* [ ] 🎨 UI / UX improvement
-* [ ] ♿ Accessibility improvement
-* [ ] 🔐 Security improvement
-* [ ] 📚 Documentation
-* [ ] ⚡ Performance improvement
-* [ ] 🧹 Maintenance
+- [ ] 🐛 Bug fix
+- [ ] ✨ Feature
+- [ ] ♻️ Refactor
+- [ ] 🎨 UI / UX improvement
+- [ ] ♿ Accessibility improvement
+- [ ] 🔐 Security improvement
+- [ ] 📚 Documentation
+- [ ] ⚡ Performance improvement
+- [ ] 🧹 Maintenance
 
 ## Changes Made
 
 <!-- List the important changes. -->
 
-*
-*
-*
+-
+-
+-
 
-## Testing
+## Validation
 
-<!-- Explain how the changes were tested. -->
-
-* [ ] Tested locally
-* [ ] Tested in Chrome
-* [ ] Tested in Edge
-* [ ] Tested in Firefox
-* [ ] Tested responsive/mobile layout
-* [ ] Tested keyboard navigation
-* [ ] Checked browser console for errors
-* [ ] Verified existing functionality still works
+- [ ] npm run check
+- [ ] npm test
+- [ ] npm run build
+- [ ] Tested sign-in
+- [ ] Tested sign-up
+- [ ] Tested forgot-password and reset-password
+- [ ] Tested responsive/mobile layout
+- [ ] Tested keyboard navigation
+- [ ] Checked browser console for errors
 
 ## Security Review
 
-* [ ] No passwords or credentials were added.
-* [ ] No API keys or secrets were added.
-* [ ] No sensitive information was committed.
-* [ ] Client-side validation is not being treated as authentication.
-* [ ] Security-sensitive changes have been documented where appropriate.
+- [ ] No passwords, credentials, API keys, or secrets were added.
+- [ ] No sensitive information or live reset URLs were committed.
+- [ ] Client-side validation is not treated as authentication.
+- [ ] Security-sensitive changes are documented where appropriate.
 
 ## Accessibility Review
 
-* [ ] Keyboard navigation works.
-* [ ] Focus states remain visible.
-* [ ] Form labels remain accessible.
-* [ ] Error/status messages remain accessible.
-* [ ] No unnecessary motion was introduced.
+- [ ] Keyboard navigation works.
+- [ ] Focus states remain visible.
+- [ ] Form labels and error messages remain accessible.
+- [ ] No unnecessary motion was introduced.
 
 ## Documentation
 
-* [ ] README updated if necessary.
-* [ ] SECURITY.md updated if necessary.
-* [ ] CONTRIBUTING.md updated if necessary.
+- [ ] README updated if needed.
+- [ ] SECURITY.md updated if needed.
+- [ ] CONTRIBUTING.md updated if needed.
 
 ## Screenshots
 
-<!-- Add screenshots for visual/UI changes. -->
+<!-- Add screenshots for visual changes. -->
 
 ## Additional Notes
 
@@ -67,8 +64,7 @@
 
 ## Checklist
 
-* [ ] My changes follow the project's existing style.
-* [ ] I have kept the changes focused.
-* [ ] I have not introduced unnecessary dependencies.
-* [ ] I have tested my changes.
-* [ ] I have reviewed my changes before submitting this PR.
+- [ ] My changes follow the project's conventions.
+- [ ] I kept the changes focused.
+- [ ] I tested my changes.
+- [ ] I reviewed the final diff before submitting.
