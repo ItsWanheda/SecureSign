@@ -113,7 +113,7 @@
         <span class="btn__label">{busy ? 'Updating…' : 'Update password'}</span>
         <span class="btn__spinner" aria-hidden="true"></span>
       </button>
-      <StatusMessage {status} state={statusState} />
+      <StatusMessage message={status} state={statusState} />
     </form>
   {/if}
 

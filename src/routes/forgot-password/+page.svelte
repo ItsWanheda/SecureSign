@@ -97,7 +97,7 @@
         <span class="btn__spinner" aria-hidden="true"></span>
       </button>
 
-      <StatusMessage id="form-status" {status} state={statusState} />
+      <StatusMessage id="form-status" message={status} state={statusState} />
     </form>
   {/if}
 
