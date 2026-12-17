@@ -41,8 +41,8 @@
     0 5px 16px rgba(0, 0, 0, 0.025);
 
   --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
-  --fast: 160ms ease;
-  --normal: 220ms ease;
+  --fast: 180ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  --normal: 260ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
 *,
@@ -211,7 +211,8 @@ a:hover {
   transition:
     border-color var(--normal),
     box-shadow var(--normal),
-    background var(--normal);
+    background var(--normal),
+    transform var(--normal);
 }
 
 .field__input::placeholder {
@@ -229,6 +230,7 @@ a:hover {
   box-shadow:
     0 0 0 3px rgba(216, 191, 121, 0.2),
     var(--shadow-control);
+  transform: translateY(-1px);
   outline: none;
 }
 
@@ -301,6 +303,11 @@ a:hover {
 .field__toggle:hover {
   color: #171714;
   background: rgba(0, 0, 0, 0.055);
+  transform: translateY(-50%) scale(1.04);
+}
+
+.field__toggle:active {
+  transform: translateY(-50%) scale(0.94);
 }
 
 .field__toggle:focus-visible {
@@ -371,7 +378,10 @@ a:hover {
   width: 13px;
   height: 13px;
   opacity: 0;
-  transition: opacity var(--fast);
+  transform: scale(0.72);
+  transition:
+    opacity var(--fast),
+    transform var(--normal);
 }
 
 .checkbox input:checked + .checkbox__box {
@@ -381,6 +391,7 @@ a:hover {
 
 .checkbox input:checked + .checkbox__box svg {
   opacity: 1;
+  transform: scale(1);
 }
 
 .checkbox input:focus-visible + .checkbox__box {
@@ -453,7 +464,7 @@ a:hover {
 }
 
 .btn--primary:active:not(:disabled) {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.985);
 }
 
 .btn__spinner {
@@ -634,8 +645,8 @@ a:hover {
   border-radius: inherit;
   background: var(--danger);
   transition:
-    width 220ms ease,
-    background 220ms ease;
+    width 420ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    background 300ms ease;
 }
 
 .password-strength__fill[data-level="1"] {
@@ -936,11 +947,12 @@ a:hover {
   box-shadow:
     -18px 0 44px rgba(0, 0, 0, 0.13),
     0 0 0 1px rgba(255, 255, 255, 0.035) inset;
-  transition: transform 680ms var(--ease);
+  transition: none;
   will-change: transform;
 }
 
-.auth-card.signup-active .auth-cover {
+/* CSS keeps the correct panel visible before GSAP has initialized. */
+.auth-card.signup-active:not(.motion-ready) .auth-cover {
   transform: translateX(-100%);
 }
 
@@ -993,18 +1005,6 @@ a:hover {
   width: min(100%, 390px);
   margin: auto;
   text-align: center;
-  animation: coverContentIn 540ms var(--ease) both;
-}
-
-@keyframes coverContentIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .auth-cover__eyebrow {
@@ -1063,6 +1063,10 @@ a:hover {
 
 .btn--cover:hover span {
   transform: translateX(3px);
+}
+
+.btn--cover:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
 }
 
 .auth-cover__decoration {
@@ -1196,7 +1200,18 @@ a:hover {
     transition:
       color var(--fast),
       background var(--fast),
-      box-shadow var(--fast);
+      box-shadow var(--fast),
+      transform var(--fast);
+  }
+
+  .mobile-auth-switch button:hover:not(:disabled) {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.09);
+    transform: translateY(-1px);
+  }
+
+  .mobile-auth-switch button:active:not(:disabled) {
+    transform: scale(0.985);
   }
 
   .mobile-auth-switch button.active {
