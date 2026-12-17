@@ -6,6 +6,7 @@
     title: string;
     subtitle: string;
     children: Snippet;
+    hideDemoNotice?: boolean;
     skipTarget?: string;
   };
 
