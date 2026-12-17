@@ -47,7 +47,7 @@
 
   onMount(() => {
     let disposed = false;
-    let motionMedia: { revert: () => void } | undefined;
+    let motionMedia: ReturnType<GSAPEngine['matchMedia']> | undefined;
 
     void import('gsap')
       .then(({ gsap }) => {
