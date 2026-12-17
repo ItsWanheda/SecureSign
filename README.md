@@ -1,608 +1,240 @@
 # 🔐 SecureSign
 
-> **A modern, accessible, security-conscious authentication UI demo built with vanilla HTML, CSS, and JavaScript.**
+> A polished, accessible authentication UI starter built with **SvelteKit 3** and **Svelte 5**. Keep the existing SecureSign visual design and connect your own authentication backend through one adapter.
 
 <p align="center">
-  <img src="./docs/images/securesign-hero.png" alt="SecureSign authentication interface preview" width="900">
+  <img src="./docs/images/securesign-hero.png" alt="SecureSign dark authentication interface preview" width="900">
 </p>
 
 <p align="center">
-  <strong>Frontend authentication UI • Accessibility-first • Security-conscious • Vanilla JavaScript</strong>
+  <strong>Sign in · Sign up · Forgot password · Reset password · Accessible UI · Backend-ready adapter</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/HTML5-Frontend-orange?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-Responsive-blue?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
-  <img src="https://img.shields.io/badge/JavaScript-Vanilla-yellow?style=for-the-badge&logo=javascript&logoColor=black" alt="Vanilla JavaScript">
-  <img src="https://img.shields.io/badge/Accessibility-First-4c1?style=for-the-badge" alt="Accessibility First">
+  <img src="https://img.shields.io/badge/SvelteKit-3.x-FF3E00?style=for-the-badge&logo=svelte&logoColor=white" alt="SvelteKit 3">
+  <img src="https://img.shields.io/badge/Svelte-5-FF3E00?style=for-the-badge&logo=svelte&logoColor=white" alt="Svelte 5">
+  <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Accessibility-First-4c1?style=for-the-badge" alt="Accessibility first">
 </p>
 
 ---
 
-## 📖 Overview
+## Overview
 
-SecureSign is a frontend-only authentication interface designed to demonstrate how a modern sign-in and account-creation experience can be structured with **semantic HTML, CSS, and vanilla JavaScript**.
+SecureSign has been migrated from standalone HTML, CSS, and JavaScript into a structured SvelteKit application. The original dark interface, cyan accent, card layout, typography, spacing, form controls, and responsive styling have been retained. The UI is now split into reusable Svelte components, typed validation helpers, and a replaceable authentication adapter.
 
-The project focuses on:
+**The default app is still a frontend demo.** It does not create accounts, verify credentials, send email, change passwords, or issue sessions until you connect a trusted backend.
 
-- Clean authentication UX
-- Responsive design
-- Accessibility
-- Client-side form validation
-- Password visibility controls
-- Password-strength feedback
-- Secure-by-default frontend practices
-- Clear separation between UI behavior and real authentication
-- A foundation that can later be connected to a secure backend
+## Features
 
-> [!IMPORTANT]
-> SecureSign is a **UI/demo project**, not a production authentication system. Client-side validation does not authenticate users, create accounts, establish sessions, hash passwords, or protect credentials.
+| Area | Included |
+| --- | --- |
+| Sign in | Email or username, password visibility toggle, remember-me, generic credential errors |
+| Sign up | Username and email validation, password confirmation, strength feedback, consent checkbox |
+| Password recovery | Forgot-password request with non-enumerating success messaging |
+| Password reset | Token-based reset route and password confirmation |
+| UI states | Loading, validation errors, success states, reset state, sign-in preview |
+| Accessibility | Semantic forms, labels, keyboard focus, skip link, live status messages, reduced motion |
+| Integration | Typed adapter interface, configurable HTTP adapter, cookie-based API requests |
+| Customization | Shared components, original CSS classes, centralized integration entry point |
 
----
+The SSO control remains an integration placeholder. Configure an identity provider before presenting it as a working sign-in method.
 
-## 🖼️ Preview
+## Preview
 
-| Sign In | Create Account |
+| Sign in | Create account |
 |:---:|:---:|
-| <img src="./docs/images/signin.png" alt="SecureSign sign-in screen" width="420"> | <img src="./docs/images/signup.png" alt="SecureSign create-account screen" width="420"> |
+| <img src="./docs/images/signin.png" alt="SecureSign sign-in form" width="420"> | <img src="./docs/images/signup.png" alt="SecureSign account creation form" width="420"> |
 
+## Requirements
 
----
+- Node.js **22.17.0 or newer**
+- npm 10 or newer
+- A backend authentication service for real account operations
 
-## 🧭 Contents
+The project uses the SvelteKit 3 and Svelte 5 package line. Check the package manifest before upgrading framework majors.
 
-- [✨ Features](#-features)
-- [🔐 Security Philosophy](#-security-philosophy)
-- [🧠 What SecureSign Does NOT Do](#-what-securesign-does-not-do)
-- [🛠️ Technology Stack](#️-technology-stack)
-- [📁 Project Structure](#-project-structure)
-- [🎨 Design](#-design)
-- [♿ Accessibility](#-accessibility)
-- [🔑 Password Handling](#-password-handling)
-- [🚀 Running Locally](#-running-locally)
-- [🌐 Deployment](#-deployment)
-- [🏗️ Recommended Production Architecture](#️-recommended-production-architecture)
-- [🧪 Validation](#-validation)
-- [🔒 Security Headers](#-security-headers)
-- [🧩 SSO / OAuth](#-sso--oauth)
-- [📱 Responsive Design](#-responsive-design)
-- [🔄 Demo States](#-demo-states)
-- [🧭 Roadmap](#-roadmap)
-- [🧪 Security Testing Checklist](#-security-testing-checklist)
-- [🤝 Contributing](#-contributing)
-- [📜 License](#-license)
-- [⚠️ Disclaimer](#️-disclaimer)
-- [👤 Author](#-author)
+## Run locally
 
----
+~~~bash
+git clone https://github.com/ItsWanheda/SecureSign.git
+cd SecureSign
+npm install
+npm run dev
+~~~
 
-## ✨ Features
+Open the local URL printed by Vite (normally http://localhost:5173).
 
-### Authentication UI
+Useful commands:
 
-SecureSign currently provides two primary interfaces:
+~~~bash
+npm run check
+npm test
+npm run build
+npm run preview
+~~~
 
-* Sign in
-* Create account
+## Connect your authentication backend
 
-The sign-in interface supports:
+All form pages call one adapter. The demo adapter is selected by default in src/lib/auth/client.ts.
 
-* Email or username input
-* Password input
-* Password visibility toggle
-* Remember-me checkbox
-* Forgot-password UI
-* Single sign-on placeholder
-* Loading/submission state
-* Accessible status messages
-* Demo success state
-* Reset demo functionality
+### 1. Implement the API contract
 
-The sign-up interface supports:
+The included HTTP adapter sends JSON requests to these default endpoints:
 
-* Username validation
-* Email validation
-* Password validation
-* Password confirmation
-* Password-strength feedback
-* Terms and Privacy Policy consent
-* Password visibility toggles
-* Accessible validation messages
-* Demo account-created state
-* Reset demo functionality
+| Operation | Method | Default endpoint |
+| --- | --- | --- |
+| Sign in | POST | /api/auth/sign-in |
+| Sign up | POST | /api/auth/sign-up |
+| Request password reset | POST | /api/auth/password/forgot |
+| Reset password | POST | /api/auth/password/reset |
 
-The sign-in page explicitly presents itself as a demo and explains that client-side validation is not authentication.
+The server should return JSON such as:
 
-The registration page similarly identifies itself as a demo and states that client-side validation is not account creation.
+~~~json
+{
+  "success": true,
+  "message": "Operation completed"
+}
+~~~
 
----
+For failed sign-in and password-reset requests, use generic responses that do not reveal whether an account exists. Validate all input on the server and apply rate limits there.
 
-## ♿ Keyboard Accessibility\n\nSecureSign is designed to remain usable without a mouse. The sign-in interface provides:\n\n- Keyboard-focusable form controls and actions\n- A visible skip link for jumping directly to the sign-in form\n- Accessible labels and status messaging for interactive states\n- Password visibility control that is exposed as a button rather than a mouse-only interaction\n\nThese are UI accessibility features only; they do not provide authentication or authorization security.\n\n---\n\n## 🔐 Security Philosophy
+### 2. Select the HTTP adapter
 
-SecureSign is designed around an important principle:
+Edit src/lib/auth/client.ts:
 
-> **Frontend security controls improve the user interface, but authentication security must ultimately be enforced by the backend.**
+~~~ts
+import { createFetchAuthAdapter } from './adapter';
+import type { AuthAdapter } from './types';
 
-For example, the signup interface requires:
+export const isDemoMode = false;
 
-* Username between 3–32 characters
-* Restricted username characters
-* Email validation
-* Password length of at least 12 characters
-* Password confirmation
-* Terms acceptance
+export const authAdapter: AuthAdapter = createFetchAuthAdapter({
+  baseUrl: '',
+  endpoints: {
+    signIn: '/api/auth/sign-in',
+    signUp: '/api/auth/sign-up',
+    requestPasswordReset: '/api/auth/password/forgot',
+    resetPassword: '/api/auth/password/reset'
+  },
+  // Return the CSRF token required by your backend, if applicable.
+  getCsrfToken: () => undefined
+});
+~~~
 
-These restrictions are useful for UX and input hygiene, but they must be repeated and enforced on the server.
+The adapter uses credentials: include so a backend can issue secure session cookies. Configure CORS, cookie attributes, CSRF defenses, and origin restrictions on the server. Never store session tokens or passwords in local storage.
 
----
+### 3. Adapt endpoint names and payloads
 
-## 🧠 What SecureSign Does NOT Do
+Change endpoint paths in one place or implement the AuthAdapter interface for your own API client, identity provider, or server actions. The form components do not need to know which backend is used.
 
-This project intentionally does **not** implement:
+The rememberMe value is only a request preference. The server must decide session lifetime and cookie policy.
 
-* Real authentication
-* User registration
-* Password hashing
-* Password storage
-* Database persistence
-* Session management
-* JWT authentication
-* Refresh tokens
-* OAuth
-* OpenID Connect
-* CSRF protection
-* Rate limiting
-* Account lockout
-* Email verification
-* Password-reset tokens
-* MFA/2FA
-* Server-side authorization
-* Backend input validation
-* Server-side password policy enforcement
+## Add SecureSign to an existing SvelteKit project
 
-The sign-in success state explicitly explains that no real session is created and that production authentication would require backend credential verification over HTTPS.
+The project is intentionally organized so the auth UI can be copied into an existing SvelteKit app:
 
-Likewise, the signup success state explains that no real account is created and that production account creation would happen securely on the backend.
+1. Copy src/lib/auth/ and src/lib/components/.
+2. Copy the relevant routes from src/routes/.
+3. Import src/app.css from your root layout, or merge its CSS into your existing global stylesheet.
+4. Configure src/lib/auth/client.ts with your own adapter.
+5. Update the brand, footer, legal links, and endpoint contract to match your application.
 
----
+The reusable components and public exports are available through src/lib/index.ts. The whole repository can also be used as a starter template without extracting individual files.
 
-## 🛠️ Technology Stack
+## Project structure
 
-SecureSign intentionally uses a minimal frontend stack.
-
-| Technology | Purpose                                     |
-| ---------- | ------------------------------------------- |
-| HTML5      | Semantic document structure                 |
-| CSS3       | Responsive interface and visual design      |
-| JavaScript | Form interaction and client-side validation |
-| SVG        | Lightweight interface icons                 |
-| Vanilla JS | No frontend framework dependency            |
-
----
-
-## 📁 Project Structure
-
-A recommended structure for the project is:
-
-```text
+~~~text
 SecureSign/
-│
 ├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── bug_report.md
-│   │   └── feature_request.md
-│   │
-│   ├── PULL_REQUEST_TEMPLATE.md
-│   │
 │   └── workflows/
 │       └── validate.yml
-│
+├── docs/
+│   ├── images/
+│   ├── ARCHITECTURE.md
+│   ├── PRIVACY_TEMPLATE.md
+│   └── TERMS_TEMPLATE.md
+├── static/
+│   └── favicon.svg
 ├── src/
-│   ├── index.html
-│   ├── signup.html
-│   │
-│   ├── css/
-│   │   └── Styles.css
-│   │
-│   └── js/
-│       ├── app.js
-│       └── signup.js
-│
-├── .editorconfig
-├── .gitignore
-├── README.md
-├── SECURITY.md
-├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
-└── LICENSE
-```
+│   ├── app.css
+│   ├── app.d.ts
+│   ├── app.html
+│   ├── lib/
+│   │   ├── auth/
+│   │   │   ├── adapter.ts
+│   │   │   ├── client.ts
+│   │   │   ├── index.ts
+│   │   │   ├── password-strength.ts
+│   │   │   ├── types.ts
+│   │   │   ├── validators.ts
+│   │   │   └── *.test.ts
+│   │   ├── components/
+│   │   │   ├── AuthFrame.svelte
+│   │   │   ├── Brand.svelte
+│   │   │   ├── DemoNotice.svelte
+│   │   │   ├── PasswordField.svelte
+│   │   │   ├── PasswordStrength.svelte
+│   │   │   ├── StatusMessage.svelte
+│   │   │   └── SuccessPanel.svelte
+│   │   └── index.ts
+│   └── routes/
+│       ├── +layout.svelte
+│       ├── +page.svelte
+│       ├── sign-up/
+│       ├── forgot-password/
+│       ├── reset-password/
+│       ├── terms/
+│       └── privacy/
+├── package.json
+├── svelte.config.js
+├── tsconfig.json
+└── vite.config.ts
+~~~
 
-The exact directory structure can be adjusted depending on deployment requirements.
+## UX and accessibility notes
 
----
+- Validation is performed on submit and invalid fields are focused.
+- Password fields use a shared show/hide control with an accessible state label.
+- Errors are associated with their inputs and announced through live regions.
+- Busy states prevent accidental duplicate submissions.
+- Passwords are cleared from the UI after successful demo/backend responses.
+- Password recovery uses a generic completion message to avoid account enumeration.
+- Reduced-motion and high-contrast preferences are respected by the existing stylesheet.
+- Initial auto-focus is removed to avoid unexpected mobile keyboard activation.
 
-## 🎨 Design
+## Security model
 
-SecureSign uses a dark-themed authentication experience with a focus on:
+SecureSign is an interface and integration template, **not an authentication server**. The HTTP adapter is a transport helper, not a security boundary.
 
-* High contrast
-* Clear visual hierarchy
-* Minimal distractions
-* Focus states
-* Form feedback
-* Responsive layouts
-* Accessible labels
-* Keyboard navigation
+A production backend must enforce:
+- HTTPS and strict origin/CORS policy
+- Server-side validation and output handling
+- Password hashing using a suitable password-hashing algorithm
+- Rate limiting and abuse protection
+- Secure, HttpOnly, SameSite cookies and session rotation
+- CSRF protection where cookie-based requests require it
+- Short-lived, single-use, purpose-bound reset tokens
+- Generic authentication and password-recovery responses
+- Email verification and authorization where required
+- Security headers, audit logging, monitoring, and dependency updates
 
----
+Read SECURITY.md before connecting real accounts or credentials.
 
-## ♿ Accessibility
+## Documentation
 
-Accessibility is treated as a first-class part of the interface.
+- Architecture: docs/ARCHITECTURE.md
+- Security policy: SECURITY.md
+- Contributing: CONTRIBUTING.md
+- Terms template: docs/TERMS_TEMPLATE.md
+- Privacy template: docs/PRIVACY_TEMPLATE.md
+- Code of Conduct: CODE_OF_CONDUCT.md
 
-Current implementation includes:
+## License
 
-* Semantic HTML
-* `<label>` elements associated with inputs
-* Keyboard-accessible controls
-* Skip links
-* ARIA labels
-* `aria-describedby`
-* `aria-invalid`
-* `aria-live`
-* `role="alert"`
-* `role="status"`
-* Hidden decorative SVGs
-* Password visibility controls
-* Focus-friendly form interaction
-
-The sign-in page includes a skip link that jumps directly to the authentication form.
-
-The signup page similarly provides a skip link to the signup form.
-
----
-
-## 🔑 Password Handling
-
-The frontend intentionally does not store passwords.
-
-The sign-in interface informs users that their password is sent to the server as entered and is not stored by the page.
-
-The signup interface provides a minimum password length of 12 characters and a password-strength indicator.
-
-For a production implementation:
-
-1. Passwords must be transmitted exclusively over HTTPS.
-2. Passwords must never be logged.
-3. Passwords must never be stored in plaintext.
-4. Passwords should be hashed using a modern password hashing algorithm.
-5. Password verification must occur on the server.
-6. Authentication state must be managed securely.
-7. Password-reset flows must use short-lived, single-use tokens.
+SecureSign is distributed under the MIT License. See LICENSE.
 
 ---
 
-## 🚀 Running Locally
-
-SecureSign is a static frontend project.
-
-You can serve it using any local static HTTP server.
-
-For example:
-
-```bash
-python -m http.server 8000
-```
-
-Then open:
-
-```text
-http://localhost:8000
-```
-
-You can also use:
-
-* VS Code Live Server
-* Vite
-* Apache
-* Nginx
-* Any static hosting provider
-
----
-
-## 🌐 Deployment
-
-SecureSign can be deployed to static hosting platforms such as:
-
-* GitHub Pages
-* Vercel
-* Netlify
-* Cloudflare Pages
-* Traditional web servers
-
-However, deploying the current project does **not** turn it into a secure authentication service.
-
-A production system requires a backend authentication service.
-
----
-
-## 🏗️ Recommended Production Architecture
-
-A real SecureSign implementation could use:
-
-```text
-Browser
-   │
-   │ HTTPS
-   ▼
-Frontend
-   │
-   │ HTTPS API
-   ▼
-Authentication API
-   │
-   ├── Validation
-   ├── Authentication
-   ├── Authorization
-   ├── Rate limiting
-   ├── Session management
-   └── Password hashing
-   │
-   ▼
-Database
-```
-
-A possible production stack could be:
-
-```text
-Frontend
-HTML / CSS / JavaScript
-
-Backend
-Node.js
-TypeScript
-Express
-
-Authentication
-Secure session cookies
-or
-Short-lived access tokens + refresh tokens
-
-Database
-PostgreSQL
-
-Password hashing
-Argon2id
-
-Transport
-HTTPS / TLS
-```
-
-The technology choices above are recommendations for a future backend and are not currently implemented by this repository.
-
----
-
-<!--
-  ARCHITECTURE IMAGE PLACEHOLDER
-  Replace with a generated architecture diagram:
-  ./docs/images/architecture.png
--->
-
-<p align="center">
-  <img src="./docs/images/architecture.png" alt="SecureSign recommended production authentication architecture" width="850">
-</p>
-
----
-
-## 🧪 Validation
-
-Client-side validation exists primarily to provide immediate user feedback.
-
-Examples include:
-
-### Username
-
-```text
-Minimum: 3 characters
-Maximum: 32 characters
-
-Allowed:
-A-Z
-a-z
-0-9
-.
-_
--
-```
-
-### Password
-
-```text
-Minimum: 12 characters
-Maximum: 128 characters
-```
-
-### Email
-
-The signup form uses an HTML email input with a maximum length of 254 characters.
-
-### Password Confirmation
-
-The signup interface requires users to confirm their password before submitting the demo form.
-
----
-
-## 🔒 Security Headers
-
-The frontend already demonstrates some security-conscious metadata.
-
-For example, the pages specify:
-
-```html
-<meta name="referrer"
-      content="strict-origin-when-cross-origin">
-
-<meta http-equiv="X-Content-Type-Options"
-      content="nosniff">
-```
-
-The pages also declare a dark color scheme and a viewport configuration suitable for responsive devices.
-
-For production deployment, important HTTP response headers should be configured at the server/CDN level rather than relying exclusively on HTML metadata.
-
-Recommended production headers include:
-
-```text
-Content-Security-Policy
-Strict-Transport-Security
-X-Content-Type-Options
-Referrer-Policy
-Permissions-Policy
-Frame-ancestors
-```
-
----
-
-## 🧩 SSO / OAuth
-
-The sign-in interface contains a **single sign-on UI placeholder**.
-
-It does not currently perform OAuth or OpenID Connect.
-
-The page explicitly identifies the SSO control as a UI placeholder.
-
-A production implementation should use a proper identity provider and follow the OAuth 2.0 / OpenID Connect specifications rather than implementing an improvised authentication flow in client-side JavaScript.
-
----
-
-## 📱 Responsive Design
-
-SecureSign is designed to work across:
-
-* Desktop
-* Laptop
-* Tablet
-* Mobile devices
-
-The HTML documents include responsive viewport configuration and `viewport-fit=cover`.
-
----
-
-## 🔄 Demo States
-
-The project includes demo-only success states.
-
-### Sign In
-
-```text
-Signed in (demo state)
-```
-
-This does not represent a real authenticated session.
-
-### Sign Up
-
-```text
-Account created (demo state)
-```
-
-This does not represent a real database account.
-
-These states exist strictly to demonstrate frontend interaction and UI behavior.
-
----
-
-## 🧭 Roadmap
-
-Potential future improvements:
-
-### Frontend
-
-* [ ] Improve mobile layouts
-* [ ] Add reduced-motion support
-* [ ] Improve form animations
-* [ ] Improve error messaging
-* [ ] Add localization
-* [ ] Add light theme
-* [ ] Add automated accessibility testing
-
-### Testing
-
-* [ ] Unit tests
-* [ ] Integration tests
-* [ ] Accessibility testing
-* [ ] Security testing
-* [ ] Browser compatibility testing
-* [ ] Mobile testing
-
----
-
-## 🧪 Security Testing Checklist
-
-Before considering a future backend production-ready:
-
-```text
-[ ] HTTPS enforced
-[ ] Secure password hashing
-[ ] Passwords never logged
-[ ] Secure session management
-[ ] Session fixation protection
-[ ] CSRF protection where required
-[ ] Rate limiting
-[ ] Brute-force protection
-[ ] Input validation
-[ ] Output encoding
-[ ] SQL injection protection
-[ ] XSS protection
-[ ] Secure cookies
-[ ] Security headers
-[ ] CORS policy reviewed
-[ ] OAuth redirect URIs restricted
-[ ] Password reset tokens protected
-[ ] Email verification implemented
-[ ] MFA considered
-[ ] Dependency auditing
-[ ] Logging and monitoring
-```
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome.
-
-Before submitting changes, please read:
-
-* `[CONTRIBUTING.md](./CONTRIBUTING.md)`
-* `[SECURITY.md](./SECURITY.md)`
-* `[CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)`
-
-Security vulnerabilities should **not** be reported through public GitHub issues. Follow the security reporting process described in `[SECURITY.md](./SECURITY.md)`.
-
----
-
-## 📜 License
-
-This project is intended as an authentication UI/demo project.
-
-If a specific license is added to the repository, this section should be updated to match the official license.
-
----
-
-## ⚠️ Disclaimer
-
-SecureSign is an educational/frontend demonstration.
-
-It should **not** be used to protect real user accounts or sensitive credentials without implementing a secure backend authentication architecture.
-
-The presence of password fields, validation, SSO buttons, and success states does not mean that authentication is actually being performed.
-
-**Never treat client-side JavaScript as a trusted security boundary.**
-
----
-
-## 👤 Author
-
-Built as a frontend/security-focused authentication UI project.
-
-If you use this project as the foundation for a production authentication system, review the complete security architecture before handling real credentials.
+**SecureSign keeps the original interface and makes its authentication flows reusable. Real security still belongs to the backend.**

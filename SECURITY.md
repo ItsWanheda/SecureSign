@@ -1,307 +1,90 @@
 # Security Policy
 
-## SecureSign Security Policy
+## Scope and security model
 
-SecureSign is a frontend-only authentication UI demonstration.
+SecureSign is a SvelteKit authentication UI template. The repository includes client-side form validation, UI state handling, and an optional HTTP adapter. It does **not** provide an authentication server, user database, credential verification, password hashing, session issuance, email delivery, or reset-token storage.
 
-Because the project does not currently provide a backend authentication service, it does not implement real account storage, authentication, authorization, sessions, password hashing, or credential persistence.
+The default demo adapter does not send credentials anywhere. When an application switches to the HTTP adapter, form data is sent to the endpoints configured by that application. The receiving backend becomes responsible for all authentication security controls.
 
-The purpose of this document is to explain the security model of the project and how security issues should be reported.
+Do not deploy the demo adapter as a real account system or describe client-side validation as authentication.
 
----
+## Supported versions
 
-## ⚠️ Important Security Notice
+Security fixes are applied to the latest version on the main branch. Older snapshots and forks are not guaranteed to receive patches. There is no separate long-term-support release line at this time.
 
-**SecureSign is not a production authentication system.**
+| Version | Security support |
+| --- | --- |
+| Current main branch | Supported |
+| Previous commits and snapshots | Best effort; upgrade to current main |
+| Unmaintained forks or copied components | Not supported by this repository |
 
-The login page explicitly identifies itself as a demo interface and warns that client-side validation is not authentication.
+## Reporting a vulnerability
 
-The registration page similarly states that client-side validation is not account creation.
+Please do not publish exploitable vulnerabilities, credentials, reset links, or private user data in a public issue.
 
-Do not use the current frontend to authenticate real users or process real production credentials.
+Use GitHub's private vulnerability reporting flow:
 
----
+https://github.com/ItsWanheda/SecureSign/security/advisories/new
 
-## Current Security Model
+Include the affected commit or file, impact, prerequisites, and safe reproduction steps. Remove real credentials, tokens, personal data, and production identifiers from reports.
 
-The current application performs security-related behavior only on the client.
+If private reporting is unavailable, open a minimal issue asking for a private reporting channel without including exploit details.
 
-This may include:
+## Security responsibilities for integrators
 
-* Input validation
-* Required-field validation
-* Username format validation
-* Email format validation
-* Password length checks
-* Password confirmation
-* Password-strength feedback
-* Accessible error states
-* Password visibility controls
+### Authentication and account management
 
-These controls are useful for user experience but **cannot be trusted as security boundaries**.
+The backend must:
+- Validate every field independently of browser-side validation.
+- Verify credentials on the server and return generic sign-in failures.
+- Hash passwords using a dedicated password-hashing algorithm such as Argon2id with an appropriately reviewed configuration.
+- Never log passwords, reset tokens, session identifiers, or authorization headers.
+- Apply rate limits and abuse detection to sign-in, registration, and password recovery.
+- Enforce account verification and authorization rules.
+- Rotate session identifiers after authentication and privilege changes.
 
-Any validation performed in JavaScript must be repeated on a trusted backend.
+### Sessions and cookies
 
----
+Prefer server-managed sessions with cookies configured for the deployment context. Use Secure, HttpOnly, and an appropriate SameSite policy. Do not put session identifiers, access tokens, or refresh tokens in local storage or session storage.
 
-## Password Security
+The rememberMe flag is only a client preference. The backend decides whether and how to extend a session.
 
-The frontend does not provide persistent password storage.
+### Password recovery
 
-The sign-in interface explicitly tells the user that the password is sent to the server as entered and is never stored by the page.
+The backend must create cryptographically random, short-lived, single-use reset tokens. Store only a secure representation of the token, bind it to the intended account and operation, invalidate it after use, and avoid revealing whether an email address is registered.
 
-The signup interface requires a minimum password length of 12 characters and provides password-strength feedback.
+The included reset route accepts a token from the URL and passes it to the configured adapter. It does not validate or persist the token itself. Configure referrer policy and avoid leaking reset URLs into analytics or third-party resources.
 
-If a backend is added, it should:
+### HTTP adapter
 
-* Require HTTPS
-* Never log passwords
-* Never store plaintext passwords
-* Hash passwords using a password hashing algorithm such as Argon2id
-* Use appropriate password verification
-* Apply account abuse protections
-* Protect password-reset mechanisms
-* Avoid exposing sensitive authentication errors
+The adapter uses JSON POST requests and credentials: include. Integrators must:
+- Restrict allowed origins and configure credentialed CORS precisely.
+- Use CSRF protection when required by the session architecture.
+- Configure appropriate cookie attributes and HTTPS.
+- Return generic recovery responses and non-enumerating authentication errors.
+- Avoid returning stack traces, database errors, or sensitive account state to the browser.
 
----
+The optional CSRF callback is a transport hook, not a CSRF implementation.
 
-## Client-Side Validation Is Not Security
+### Frontend and browser security
 
-Never rely on:
+- Treat all browser input as untrusted.
+- Do not use client-side checks as authorization.
+- Do not insert user-controlled values through unsafe HTML rendering.
+- Keep secrets out of public environment variables and client bundles.
+- Configure security headers at the server or hosting platform.
+- Review dependencies and keep the runtime supported.
+- Replace the Terms and Privacy placeholders with documents that accurately reflect the deployed application.
 
-```javascript
-if (password.length >= 12) {
-    // secure
-}
-```
+## Local verification
 
-as a security mechanism.
+Run the following before publishing changes:
 
-A malicious client can modify JavaScript, bypass validation, send arbitrary HTTP requests, or directly interact with an API.
+~~~bash
+npm install
+npm run check
+npm test
+npm run build
+~~~
 
-Production validation must occur server-side.
-
----
-
-## Recommended Backend Controls
-
-A production implementation should include:
-
-### Transport Security
-
-* HTTPS everywhere
-* TLS configuration
-* HSTS
-* No plaintext authentication endpoints
-
-### Authentication
-
-* Secure password hashing
-* Credential verification on the server
-* Rate limiting
-* Brute-force protection
-* Account abuse detection
-* Secure session management
-* Session expiration
-* Session rotation after authentication
-
-### Cookies
-
-Authentication cookies should generally use appropriate attributes such as:
-
-```text
-Secure
-HttpOnly
-SameSite
-```
-
-The exact configuration should depend on the authentication architecture.
-
-### Input Handling
-
-All incoming data should be:
-
-* Validated
-* Normalized where appropriate
-* Length-limited
-* Type-checked
-* Safely handled
-
-Never assume browser validation is sufficient.
-
----
-
-## Security Headers
-
-Production deployments should configure security headers at the HTTP server/CDN level.
-
-Recommended controls include:
-
-```text
-Content-Security-Policy
-Strict-Transport-Security
-X-Content-Type-Options
-Referrer-Policy
-Permissions-Policy
-```
-
-Clickjacking protection should also be configured through an appropriate `Content-Security-Policy` `frame-ancestors` directive.
-
-The current HTML demonstrates `nosniff` and a restrictive referrer policy through metadata.
-
----
-
-## OAuth / SSO
-
-The current SSO button is only a UI placeholder.
-
-No OAuth authentication is performed.
-
-If SSO is implemented in the future:
-
-* Use a trusted identity provider
-* Use HTTPS
-* Validate redirect URIs
-* Protect the authorization flow
-* Use appropriate state handling
-* Use PKCE where applicable
-* Validate identity tokens server-side
-* Never trust user-supplied identity claims
-
----
-
-## Common Threats to Consider
-
-A production implementation should be evaluated against at least:
-
-* Cross-site scripting (XSS)
-* Cross-site request forgery (CSRF)
-* SQL injection
-* Credential stuffing
-* Brute-force attacks
-* Session fixation
-* Session hijacking
-* Account enumeration
-* Password-reset abuse
-* OAuth misconfiguration
-* Open redirects
-* Clickjacking
-* Dependency vulnerabilities
-* CORS misconfiguration
-* Insecure direct object references
-* Excessive authentication error information
-
----
-
-## Reporting a Vulnerability
-
-### Do not publicly disclose sensitive vulnerabilities
-
-If you discover a vulnerability that could expose credentials, bypass authentication, execute arbitrary code, or otherwise create a meaningful security risk, do not immediately publish the details in a public issue.
-
-Instead, contact the project maintainer privately.
-
-When reporting a vulnerability, include:
-
-1. A clear description
-2. Affected component/file
-3. Reproduction steps
-4. Expected behavior
-5. Actual behavior
-6. Security impact
-7. Proof of concept, if safe to provide
-8. Suggested remediation, if known
-
-Do not include real passwords, API keys, access tokens, personal information, or other secrets in a report.
-
----
-
-## Vulnerability Response Process
-
-Security reports should be handled approximately as follows:
-
-```text
-Report received
-      │
-      ▼
-Initial review
-      │
-      ▼
-Reproduction
-      │
-      ▼
-Impact assessment
-      │
-      ▼
-Fix development
-      │
-      ▼
-Security verification
-      │
-      ▼
-Release
-      │
-      ▼
-Responsible disclosure
-```
-
----
-
-## Security Development Principles
-
-When extending SecureSign:
-
-1. Never trust client-side validation.
-2. Never store plaintext passwords.
-3. Never commit secrets.
-4. Never place API keys in frontend source code.
-5. Never log credentials.
-6. Use HTTPS in production.
-7. Keep dependencies updated.
-8. Validate all server-side input.
-9. Minimize sensitive data collection.
-10. Review authentication changes carefully.
-
----
-
-## Secrets
-
-Never commit:
-
-```text
-.env
-.env.local
-API keys
-Private keys
-Database credentials
-JWT secrets
-OAuth client secrets
-Session secrets
-Production credentials
-```
-
-Use environment variables or an appropriate secret-management system for server-side secrets.
-
-Remember:
-
-> Anything shipped to the browser should be considered public.
-
----
-
-## Scope
-
-This policy applies to:
-
-* SecureSign frontend code
-* Authentication UI
-* Client-side JavaScript
-* CSS/HTML security-related behavior
-* Future backend components added to the project
-
----
-
-## Disclaimer
-
-Because SecureSign is currently a frontend-only demonstration, security guarantees applicable to a production authentication service cannot be made.
-
-A production deployment requires a complete backend security architecture.
+These checks validate the frontend project. They do not constitute a penetration test or verify the security of an integrator's backend.

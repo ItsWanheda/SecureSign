@@ -1059,3 +1059,66 @@ a:focus-visible {
     font-size: .75rem;
   }
 }
+
+/* ---------- SvelteKit template refinements ---------- */
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.auth {
+  padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+}
+
+.card {
+  overflow-wrap: anywhere;
+}
+
+.field__input:disabled,
+.field__toggle:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+.checkbox a {
+  position: relative;
+  z-index: 1;
+}
+
+.status:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .auth {
+    padding-top: max(1.25rem, env(safe-area-inset-top));
+    padding-right: max(.9rem, env(safe-area-inset-right));
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+    padding-left: max(.9rem, env(safe-area-inset-left));
+  }
+}
+
+@media (forced-colors: active) {
+  .field__input,
+  .btn,
+  .checkbox__box {
+    border: 1px solid ButtonText;
+  }
+
+  .field__input:focus-visible,
+  .btn:focus-visible,
+  .field__toggle:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+}
