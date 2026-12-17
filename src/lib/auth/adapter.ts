@@ -80,25 +80,26 @@ export function createFetchAuthAdapter(
   };
 }
 
-/** Demonstration adapter: no credentials are sent, stored, or verified. */
+/**
+ * Safe fallback while no real authentication service is connected.
+ * It never accepts credentials or reports a successful account operation.
+ */
+const unavailableResult = {
+  success: false,
+  message: 'Authentication service is not configured yet.'
+};
+
 export const demoAuthAdapter: AuthAdapter = {
   async signIn() {
-    await new Promise((resolve) => setTimeout(resolve, 650));
-    return {
-      success: false,
-      message: 'Invalid email or password. (Demo response — no real authentication is performed.)'
-    };
+    return unavailableResult;
   },
   async signUp() {
-    await new Promise((resolve) => setTimeout(resolve, 650));
-    return { success: true };
+    return unavailableResult;
   },
   async requestPasswordReset() {
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    return { success: true };
+    return unavailableResult;
   },
   async resetPassword() {
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    return { success: true };
+    return unavailableResult;
   }
 };
