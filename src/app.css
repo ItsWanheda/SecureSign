@@ -411,6 +411,11 @@ a:focus-visible {
   position: relative;
 }
 
+/* Keep the custom accessible toggle as the only password-reveal control in Edge. */
+.field__password input[type="password"]::-ms-reveal {
+  display: none;
+}
+
 .field__password .field__input {
   padding-right: 2.75rem;
 }
