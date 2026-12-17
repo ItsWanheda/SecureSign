@@ -26,6 +26,9 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
+      - name: Use a consistent npm version
+        run: npm install --global npm@11.21.3
+
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 

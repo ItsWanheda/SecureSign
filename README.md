@@ -49,7 +49,7 @@ The SSO control remains an integration placeholder. Configure an identity provid
 ## Requirements
 
 - Node.js **22.17.0 or newer**
-- npm 10 or newer
+- npm 11 or newer
 - A backend authentication service for real account operations
 
 The project uses the SvelteKit 3 and Svelte 5 package line. Check the package manifest before upgrading framework majors.
