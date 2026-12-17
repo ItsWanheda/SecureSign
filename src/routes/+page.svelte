@@ -13,7 +13,12 @@
   type AuthMode = 'signin' | 'signup';
 
   let { data }: { data: { initialMode: AuthMode } } = $props();
-  let mode = $state<AuthMode>(data.initialMode);
+  let requestedMode = $state<AuthMode | null>(null);
+  let mode = $derived(requestedMode ?? data.initialMode);
+
+  $effect(() => {
+    requestedMode = data.initialMode;
+  });
 
   let identifier = $state('');
   let signInPassword = $state('');
@@ -41,7 +46,7 @@
   function switchMode(nextMode: AuthMode) {
     if (busy || mode === nextMode) return;
 
-    mode = nextMode;
+    requestedMode = nextMode;
     completed = false;
     previewed = false;
     setStatus('');
@@ -50,7 +55,6 @@
 
     void goto(nextMode === 'signup' ? '/?mode=signup' : '/', {
       replaceState: true,
-      noScroll: true,
       keepFocus: true
     });
   }
